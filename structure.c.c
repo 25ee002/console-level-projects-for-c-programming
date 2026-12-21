@@ -1,21 +1,36 @@
-#include<stdio.h>
-#include<string.h>
+#include <stdio.h>
 
-struct student{
-    long int reg_no;
+struct Address{
+    int doorno;
+    char city[30];
+    int pincode;
+};
+struct employee{
+    int id;
     char name[20];
-    char DOB[20];
+    float salary;
+    struct Address address;
 };
 int main(){
-    struct student s1 = {710725105002,"ABHI","18/04/2008"};
-    struct student s2;
-    
-    s2.reg_no = 710725105055;
-    strcpy(s2.name,"mohan");
-    strcpy(s2.DOB,"15/08/2007");
-    
-    printf("%ld %s %s\n",s1.reg_no,s1.name,s1.DOB);
-    printf("%ld %s %s\n",s2.reg_no,s2.name,s2.DOB);
-    
-}
-    
+    struct employee e1 = {
+        100,
+        "abhi",
+        450000.00,{
+            250,"coimbatore",641653
+        }
+    };
+     struct employee e2 = {
+        101,
+        "siva",
+        550000.00,{
+            300,"tirunelveli",641600
+        }
+    };
+    struct employee *ptr1;
+    ptr1 = &e1;
+    printf("Employee details before updating\n");
+    printf("ID = %d\nNAME = %s\nSALARY = %.2f\n",ptr1->id,ptr1->name,ptr1->salary);
+    ptr1->salary = 600000.00;
+    printf("UPDATED SALARY = %.2f\n",e1.salary);
+    return 0;
+    }
